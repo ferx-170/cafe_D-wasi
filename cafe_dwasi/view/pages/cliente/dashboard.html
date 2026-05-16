@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta - Café D'Wasi</title>
+    <!-- Bootstrap CSS y Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Nuestros CSS -->
+    <link rel="stylesheet" href="../../assets/css/cliente.css">
+</head>
+
+<body>
+    <div class="admin-panel-container d-flex">
+        <!-- ================================== -->
+        <!--        BARRA LATERAL (SIDEBAR)       -->
+        <!-- ================================== -->
+        <aside class="sidebar vh-100" id="sidebar">
+            <div class="sidebar-header p-3 text-center">
+                <a href="#" class="text-white text-decoration-none">
+                    <h3 class="fs-5 mb-0">Mi Cuenta D'Wasi</h3>
+                </a>
+            </div>
+
+            <ul class="nav flex-column sidebar-nav p-2">
+                <!-- 1. MI PERFIL -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-view="perfil">
+                        <i class="bi bi-person-badge-fill me-2"></i> <span>Mi Perfil</span>
+                    </a>
+                </li>
+
+                <!-- 2. MIS PEDIDOS -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-view="historial_pedidos">
+                        <i class="bi bi-receipt-cutoff me-2"></i> <span>Mis Pedidos</span>
+                    </a>
+                </li>
+
+                <!-- 3. HACER UN PEDIDO (enlaza al menú público) -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-view="realizar_pedido">
+                        <i class="bi bi-cup-hot-fill me-2"></i> <span>Hacer un Pedido</span>
+                    </a>
+                </li>
+
+                <!-- 4. CERRAR SESIÓN (Fijo abajo) -->
+                <li class="nav-item mt-auto">
+                    <a href="#" class="nav-link" id="logout-btn">
+                        <i class="bi bi-box-arrow-left me-2"></i> <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ================================== -->
+        <!--        CONTENIDO PRINCIPAL           -->
+        <!-- ================================== -->
+        <div class="main-content-wrapper flex-grow-1">
+            <header class="main-content-header p-3 d-flex justify-content-between align-items-center">
+                <button class="btn btn-dark" id="sidebarToggle" aria-label="Alternar barra lateral">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h1 class="h4 mb-0" id="main-content-title">Mi Perfil</h1>
+                <div class="d-flex align-items-center">
+                    <span id="welcome-message" class="me-3">Hola, Cliente</span>
+                    <i class="bi bi-person-circle fs-3"></i>
+                </div>
+            </header>
+
+            <main class="content-area p-4" id="main-content">
+                <!-- El contenido dinámico se cargará aquí -->
+            </main>
+        </div>
+    </div>
+
+
+    <!-- PARTE DE LOS SCRIPTS AL FINAL DEL BODY -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/shared.js"></script>
+
+    <!-- El orquestador -->
+    <script src="../../assets/js/cliente/cliente_dashboard.js"></script>
+
+    <!-- Los 3 módulos de las vistas -->
+    <script src="../../assets/js/cliente/perfil.js"></script>
+    <script src="../../assets/js/cliente/historial_pedidos.js"></script>
+    <script src="../../assets/js/cliente/realizar_pedido.js"></script>
+    <script>
+        verificarSesion('cliente');
+    </script>
+</body>
+
+</html>

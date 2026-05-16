@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a Café D'Wasi - El Corazón de Cusco</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (para iconos) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Nuestro CSS principal (¡asegúrate de que la ruta sea correcta!) -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-main fixed-top p-3">
+            <div class="container">
+                <a class="navbar-brand fs-4" href="#">Café D'Wasi</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#hero">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#featured">Destacados</a></li>
+                        <li class="nav-item"><a class="nav-link" href="menu.html">Menú Completo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+                    </ul>
+                    <button type="button" class="btn login-btn ms-lg-3" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+                        Iniciar Sesión
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN HERO -->
+        <section id="hero" class="hero-section d-flex justify-content-center align-items-center text-center text-white">
+            <div class="container">
+                <h1 class="display-3 fw-bold">El Sabor Auténtico de Cusco en Cada Taza</h1>
+                <p class="lead my-4 col-md-8 mx-auto">Sumérgete en una experiencia única con nuestro café de
+                    especialidad de origen peruano y la más fina repostería artesanal en un ambiente que te hará sentir
+                    como en casa.</p>
+                <a href="./menu.html" class="btn btn-lg login-btn px-5">Ver Nuestro Menú</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SOBRE NOSOTROS -->
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="section-title">Nuestra Historia</h2>
+                        <h3 class="display-6 mb-3">Más que un Café, un Hogar.</h3>
+                        <p class="text-white-50">Fundado en 2018 en el corazón de Cusco, Café D'Wasi ("Tu Casa" en
+                            Quechua) nació del sueño de crear un espacio donde la calidez del hogar se fusiona con la
+                            excelencia del café peruano. Seleccionamos cuidadosamente granos de pequeños productores
+                            locales para ofrecerte una taza con historia, aroma y una calidad inigualable.</p>
+                        <p class="text-white-50">Somos un punto de encuentro para locales y viajeros, un refugio para
+                            una buena conversación, un momento de paz o una chispa de inspiración. ¡Bienvenido a tu
+                            casa!</p>
+                    </div>
+                    <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                        <img src="https://cafedwasiperu.com/wp-content/uploads/2024/02/cafedwasi-magisterio.jpg"
+                            class="img-fluid rounded-3 shadow-lg" alt="Interior de Café D'Wasi">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN POR QUÉ ELEGIRNOS (TARJETAS GIRATORIAS) -->
+        <section id="why-us" class="py-5 bg-surface">
+            <div class="container">
+                <h2 class="section-title text-center">Nuestra Esencia</h2>
+                <h3 class="display-6 text-center mb-5">¿Qué nos hace especiales?</h3>
+                <div class="row g-4">
+                    <!-- Tarjeta 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="flip-card h-100">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <i class="bi bi-cup-hot-fill"></i>
+                                    <h3>Café de Especialidad</h3>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>Trazabilidad y Calidad</h4>
+                                    <p>Trabajamos directamente con fincas cafetaleras peruanas, garantizando un grano
+                                        fresco, de comercio justo y con un perfil de sabor único en cada preparación.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tarjeta 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="flip-card h-100">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <i class="bi bi-cake2-fill"></i>
+                                    <h3>Repostería Casera</h3>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>Hecho con Amor</h4>
+                                    <p>Nuestros postres y sándwiches son preparados a diario en nuestra cocina con
+                                        ingredientes frescos y locales, siguiendo recetas que combinan tradición e
+                                        innovación.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tarjeta 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="flip-card h-100">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <i class="bi bi-person-heart"></i>
+                                    <h3>Ambiente Acogedor</h3>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>Tu Espacio en Cusco</h4>
+                                    <p>Diseñamos un ambiente cálido y moderno, perfecto para relajarse, trabajar o
+                                        compartir con amigos. Ofrecemos Wi-Fi gratuito y un servicio que te hará sentir
+                                        en familia.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE PRODUCTOS DESTACADOS -->
+        <section id="featured" class="py-5">
+            <div class="container">
+                <h2 class="section-title text-center">Nuestros Favoritos</h2>
+                <h3 class="display-6 text-center mb-5">Recomendados por la Casa</h3>
+                <div class="row g-4">
+                    <!-- Producto 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 featured-card text-white">
+                            <img src="https://i.pinimg.com/736x/64/57/3b/64573b32f8ec76e81973bedf5c3357fa.jpg"
+                                class="card-img-top" alt="Capuchino">
+                            <div class="card-body">
+                                <h5 class="card-title">Capuchino Italiano</h5>
+                                <p class="card-text text-white-50">El equilibrio perfecto entre un espresso intenso,
+                                    leche vaporizada y una cremosa espuma. Un clásico que nunca falla.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 featured-card text-white">
+                            <img src="https://i.pinimg.com/736x/38/f3/1f/38f31f34f7fea564483b381db0512c27.jpg"
+                                class="card-img-top" alt="Tarta de Chocolate">
+                            <div class="card-body">
+                                <h5 class="card-title">Tarta Húmeda de Chocolate</h5>
+                                <p class="card-text text-white-50">Nuestra receta secreta. Un postre intenso y
+                                    delicioso, ideal para acompañar cualquiera de nuestros cafés.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 featured-card text-white">
+                            <img src="https://i.pinimg.com/736x/84/54/81/8454818074d521ee3660873b5f0f0243.jpg"
+                                class="card-img-top" alt="Sándwich de Pollo">
+                            <div class="card-body">
+                                <h5 class="card-title">Sándwich D'Wasi</h5>
+                                <p class="card-text text-white-50">Pan artesanal, pollo jugoso, vegetales frescos y
+                                    nuestra mayonesa de la casa. Una opción contundente y sabrosa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contact" class="py-5 bg-surface">
+            <div class="container">
+                <h2 class="section-title text-center">Visítanos</h2>
+                <h3 class="display-6 text-center mb-5">Estamos esperándote</h3>
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <!-- Mapa de Google Embed -->
+                        <div class="ratio ratio-16x9 rounded-3 shadow">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5071.1995157657175!2d-71.95079012387126!3d-13.525490086843101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x916e7fa1e5183677%3A0x1fe5d261341fe3b!2sCaf%C3%A9%20Dwasi%20Peruvian%20Coffee%20Magisterio!5e1!3m2!1ses-419!2spe!4v1753895278953!5m2!1ses-419!2spe"
+                             width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <p><i class="bi bi-geo-alt-fill text-accent me-2"></i><strong>Dirección:</strong> Av. Humberto
+                            Vidal Unda I-3, Urb. Magisterio, Cusco, Perú</p>
+                        <p><i class="bi bi-clock-fill text-accent me-2"></i><strong>Horario:</strong> Lunes a Domingo,
+                            de 7:00 a.m. a 11:00 p.m.</p>
+                        <p><i class="bi bi-telephone-fill text-accent me-2"></i><strong>Teléfono:</strong> +51 987 654
+                            321</p>
+                        <p>Síguenos en nuestras redes:</p>
+                        <div class="social-icons">
+                            <a href="https://web.facebook.com/CafeDWasi/?locale=es_LA&_rdc=1&_rdr#" target="_blank"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.instagram.com/cafedwasi/?hl=es-la" target="_blank"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@cafedwasi.magisterio" target="_blank"><i class="bi bi-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- ... tu sección <main> termina aquí ... -->
+
+    <!-- ======== MODAL DE AUTENTICACIÓN (DISEÑO MEJORADO) ======== -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <!-- Encabezado con Logo -->
+                <div class="modal-header-custom">
+                    <img src="https://cafedwasiperu.com/wp-content/uploads/2023/06/cafedwasiperu.png"
+                        alt="Logo Café D'Wasi" class="modal-logo">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4 p-md-5">
+
+                    <!-- Panel de Iniciar Sesión (visible por defecto) -->
+                    <div id="login-panel">
+                        <div class="text-center mb-4">
+                            <h2 class="auth-title">Bienvenido de Nuevo</h2>
+                            <p class="auth-subtitle">Inicia sesión para continuar</p>
+                        </div>
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="login-email" class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="login-email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="login-password" class="form-label">Contraseña</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="login-password" required>
+                                    <span class="input-group-text password-toggle-icon" id="toggle-login-password">
+                                        <i class="bi bi-eye-slash-fill"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div id="login-error-message" class="text-danger mb-3 text-center"></div>
+                            <button type="submit" class="btn btn-auth w-100">Entrar</button>
+                            <p class="text-center small mt-3 auth-switch-link">
+                                ¿No tienes una cuenta? <a href="#" id="show-register-link">Regístrate</a>
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Panel de Crear Cuenta (oculto por defecto) -->
+                    <div id="register-panel" style="display: none;">
+                        <div class="text-center mb-4">
+                            <h2 class="auth-title">Crea tu Cuenta</h2>
+                            <p class="auth-subtitle">Únete a la familia D'Wasi</p>
+                        </div>
+                        <form id="register-form">
+                            <div class="mb-3">
+                                <label for="register-name" class="form-label">Nombre Completo</label>
+                                <input type="text" class="form-control" id="register-name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="register-apellidos" class="form-label">Apellidos (opcional)</label>
+                                <input type="text" class="form-control" id="register-apellidos"
+                                    placeholder="Ej: Alvarez Flores">
+                            </div>
+                            <div class="mb-3">
+                                <label for="register-email" class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="register-email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="register-telefono" class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" id="register-telefono" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="register-password" class="form-label">Contraseña</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="register-password" required>
+                                    <span class="input-group-text password-toggle-icon" id="toggle-register-password">
+                                        <i class="bi bi-eye-slash-fill"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div id="register-message" class="mb-3 text-center"></div>
+                            <button type="submit" class="btn btn-auth w-100">Crear Cuenta</button>
+                            <p class="text-center small mt-3 auth-switch-link">
+                                ¿Ya tienes una cuenta? <a href="#" id="show-login-link">Inicia sesión</a>
+                            </p>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <!-- ============================================================= -->
+    <!-- ============================================================= -->
+    <footer class="text-center p-4">
+        <div class="container">
+            <p class="mb-0">© 2025 Café D'Wasi.</p>
+            <p class="mb-0">creado por los estudiantes de DSI tercer semestre</p>
+        </div>
+    </footer>
+    <!-- ============================================================= -->
+    <!--                 MODAL DE BIENVENIDA (NUEVO)                   -->
+    <!-- ============================================================= -->
+    <div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center border-0" style="background-color: #1e1e1e;">
+                <div class="modal-body p-4 p-md-5">
+                    <div class="spinner-border text-warning mb-3" role="status" id="welcome-spinner">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <h2 class="auth-title mb-3" id="welcomeModalLabel">¡Bienvenido!</h2>
+                    <p class="auth-subtitle" id="welcomeModalMessage">Redirigiendo a tu panel...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================= -->
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/auth.js"></script>
+</body>
+
+</html>

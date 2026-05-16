@@ -1,0 +1,60 @@
+/* =================================================================== */
+/*             ESTILOS PARA MENÚ PÚBLICO - CAFÉ D'WASI             */
+/* =================================================================== */
+/*    Versión Final: 3 Columnas en Móvil y Alta Densidad Global    */
+/* =================================================================== */
+
+/* === 1. CONFIGURACIÓN GLOBAL Y VARIABLES === */
+:root {
+    --cafe-bg: #1a1a1a;
+    --cafe-card: #2c2c2c;
+    --cafe-text: #e0e0e0;
+    --cafe-accent: #D4A276;
+    --cafe-border: #444;
+}
+body { background-color: var(--cafe-bg); color: var(--cafe-text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+/* === 2. NAVBAR Y BÚSQUEDA === */
+.navbar-menu { background-color: var(--cafe-card); border-bottom: 1px solid var(--cafe-border); }
+.navbar-brand, .navbar-brand:hover { color: var(--cafe-accent); font-weight: 500; }
+.search-container .form-control { background-color: var(--cafe-bg); border-color: var(--cafe-border); color: var(--cafe-text); }
+.search-container .form-control:focus { background-color: var(--cafe-bg); border-color: var(--cafe-accent); box-shadow: 0 0 0 0.25rem rgba(212, 162, 118, 0.25); }
+
+/* === 3. COMPONENTES DEL MENÚ === */
+.categoria-titulo { color: var(--cafe-accent); border-bottom: 2px solid var(--cafe-border); padding-bottom: 0.5rem; margin-top: 3rem; margin-bottom: 2rem; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
+.product-card { background-color: var(--cafe-card); border: 1px solid var(--cafe-border); border-radius: 8px; cursor: pointer; position: relative; transition: transform 0.2s ease-out; display: flex; flex-direction: column; height: 100%; }
+.product-card:hover { transform: translateY(-6px); }
+.product-card .card-body { padding: 0.8rem; display: flex; flex-direction: column; flex-grow: 1; }
+.product-card .card-title { font-weight: 500; flex-grow: 1; color: var(--cafe-text); }
+.product-card .card-text { color: #a0a0a0; line-height: 1.3; }
+.product-card .card-price { color: var(--cafe-accent); font-weight: 600; text-align: right; margin-top: 0.5rem; }
+
+/* === 4. MODAL === */
+.modal-content { background-color: var(--cafe-card); border: 1px solid var(--cafe-border); }
+#modal-product-image { width: 100%; height: 250px; object-fit: cover; border-radius: 0.375rem; }
+#modal-product-price { font-size: 1.75rem; font-weight: bold; color: var(--cafe-accent); }
+
+/* === 5. REGLAS RESPONSIVAS PARA 3 COLUMNAS EN MÓVIL === */
+.row { display: flex; flex-wrap: wrap; margin: 0 -5px; }
+.product-column { padding: 0 5px; margin-bottom: 10px; transition: width 0.3s ease-in-out; }
+
+/* --- Vista Móvil (Hasta 767px): 3 COLUMNAS --- */
+/* Este es el estilo base que se aplicará primero */
+.product-column { width: 33.3333%; }
+.product-card .card-title { font-size: 0.8rem; }
+.product-card .card-price { font-size: 0.85rem; }
+/* EL COMPROMISO: Ocultamos la descripción para que todo quepa */
+.product-card .card-text { display: none; }
+
+/* --- Vista Tablet (Desde 768px): 3 COLUMNAS (más grandes) --- */
+@media (min-width: 768px) {
+    /* La descripción REAPARECE en tablets */
+    .product-card .card-text { display: block; font-size: 0.85rem; }
+    .product-card .card-title { font-size: 1.1rem; }
+    .product-card .card-price { font-size: 1rem; }
+}
+
+/* --- Vista Escritorio (Desde 1200px): 4 COLUMNAS --- */
+@media (min-width: 1200px) {
+    .product-column { width: 25%; }
+}

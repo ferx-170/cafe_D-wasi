@@ -1,0 +1,51 @@
+/* view/assets/css/cliente.css */
+
+/* Importamos los estilos base que comparten todos los paneles */
+@import url('panel_base.css');
+
+/* --- ESTILOS ESPECÍFICOS DEL PERFIL DEL CLIENTE --- */
+
+.profile-summary {
+    background-color: var(--cafe-surface);
+    border-radius: 8px;
+    padding: 2rem;
+    border: 1px solid var(--cafe-border);
+}
+
+.points-display {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--cafe-bg);
+    border-radius: 8px;
+}
+
+.points-display .points-icon {
+    font-size: 3rem;
+    color: var(--cafe-accent);
+}
+
+.points-display .points-value {
+    font-size: 4rem;
+    font-weight: bold;
+    line-height: 1;
+    color: var(--cafe-text);
+}
+
+.points-display .points-label {
+    font-size: 1.2rem;
+    color: var(--cafe-subtle-text);
+}
+
+/* Badges de estado para la tabla de pedidos */
+.badge.bg-entregado { background-color: #28a745 !important; }
+.badge.bg-cancelado { background-color: #dc3545 !important; }
+.badge.bg-en-proceso { background-color: #ffc107 !important; color: #181818 !important; }
+
+.flying-product {
+    position: fixed; /* Fijo en la pantalla para que vuele sobre todo */
+    z-index: 1100;   /* Debe estar por encima de otros elementos, pero debajo del modal si lo hubiera */
+    border-radius: 50%; /* Lo hacemos un círculo para un efecto más suave */
+    opacity: 0.8;
+    transition: all 0.6s cubic-bezier(0.55, 0.055, 0.675, 0.19); /* Transición de aceleración */
+    pointer-events: none; /* No debe ser clickeable */
+}

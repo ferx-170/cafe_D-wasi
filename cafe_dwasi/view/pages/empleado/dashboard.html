@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Empleado - Café D'Wasi</title>
+    <!-- Bootstrap CSS y Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- CSS para el panel de empleado que crearemos después -->
+    <link rel="stylesheet" href="../../assets/css/empleado.css">
+</head>
+<body>
+    <div class="admin-panel-container d-flex">
+        <!-- ================================== -->
+        <!--        BARRA LATERAL (SIDEBAR)       -->
+        <!-- ================================== -->
+        <aside class="sidebar vh-100" id="sidebar">
+            <div class="sidebar-header p-3 text-center">
+                <a href="#" class="text-white text-decoration-none">
+                    <h3 class="fs-5 mb-0">Café D'Wasi</h3>
+                    <small>Panel de Empleado</small>
+                </a>
+            </div>
+
+            <ul class="nav flex-column sidebar-nav p-2">
+                <!-- 1. VISTA DE PEDIDOS (KANBAN) -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-view="pedidos">
+                        <i class="bi bi-kanban-fill me-2"></i> <span>Vista de Pedidos</span>
+                    </a>
+                </li>
+
+                <!-- 2. TOMAR NUEVO PEDIDO -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-view="tomar_pedido">
+                        <i class="bi bi-pencil-square me-2"></i> <span>Tomar Pedido</span>
+                    </a>
+                </li>
+                
+                <!-- 3. CERRAR SESIÓN (Fijo abajo) -->
+                <li class="nav-item mt-auto">
+                    <a href="#" class="nav-link" id="logout-btn">
+                        <i class="bi bi-box-arrow-left me-2"></i> <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ================================== -->
+        <!--        CONTENIDO PRINCIPAL           -->
+        <!-- ================================== -->
+        <div class="main-content-wrapper flex-grow-1">
+            <!-- Encabezado del contenido principal -->
+            <header class="main-content-header p-3 d-flex justify-content-between align-items-center">
+                <button class="btn btn-dark" id="sidebarToggle" aria-label="Alternar barra lateral">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h1 class="h4 mb-0" id="main-content-title">Vista de Pedidos</h1>
+                <div class="d-flex align-items-center">
+                    <span id="welcome-message" class="me-3">Hola, Empleado</span>
+                    <i class="bi bi-person-circle fs-3"></i>
+                </div>
+            </header>
+
+            <!-- Área de contenido dinámico -->
+            <main class="content-area p-4" id="main-content">
+                <!-- Por defecto, cargamos la estructura del tablero Kanban. -->
+                <!-- El contenido real (las tarjetas de pedido) se llenará con JavaScript. -->
+                <div class="row kanban-board">
+                    <!-- Columna 1: Recibidos -->
+                    <div class="col-md-4 kanban-column">
+                        <div class="card h-100">
+                            <div class="card-header text-center fw-bold">NUEVOS PEDIDOS</div>
+                            <div class="card-body" id="col-recibidos">
+                                <!-- Las tarjetas de pedidos nuevos irán aquí -->
+                                <p class="text-muted text-center mt-3">Esperando nuevos pedidos...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Columna 2: En Preparación -->
+                    <div class="col-md-4 kanban-column">
+                        <div class="card h-100">
+                            <div class="card-header text-center fw-bold">EN PREPARACIÓN</div>
+                            <div class="card-body" id="col-en-preparacion">
+                                <!-- Las tarjetas de pedidos en preparación irán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Columna 3: Listos -->
+                    <div class="col-md-4 kanban-column">
+                        <div class="card h-100">
+                            <div class="card-header text-center fw-bold">LISTOS PARA ENTREGAR</div>
+                            <div class="card-body" id="col-listos">
+                                <!-- Las tarjetas de pedidos listos irán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts de Bootstrap y los nuestros -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/shared.js"></script>
+    <!-- Script principal para el panel de empleado que crearemos después -->
+    <script src="../../assets/js/empleado/empleado_dashboard.js"></script>
+    <script src="../../assets/js/empleado/gestion_pedidos.js"></script>  
+    <script src="../../assets/js/empleado/tomar_pedido.js"></script>  
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script> <!--par lo del movimineto kamba-->>
+    <script>
+        // Verificamos que solo los empleados y administradores puedan acceder
+        verificarSesion(['empleado', 'admin']);
+    </script>
+</body>
+</html>

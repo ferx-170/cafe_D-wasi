@@ -1,0 +1,239 @@
+/* view/assets/css/administrador.css */
+
+/* Importa los estilos base del panel */
+@import url('panel_base.css');
+
+/* --- ESTILOS ESPECÍFICOS DE COMPONENTES DEL ADMIN --- */
+.card .card-text {
+    color: var(--cafe-accent);
+}
+.table {
+    --bs-table-bg: var(--cafe-surface);
+    --bs-table-border-color: var(--cafe-border);
+    --bs-table-striped-bg: var(--cafe-surface-light);
+    --bs-table-hover-bg: #3a3a3a;
+}
+.btn-primary {
+    background-color: var(--cafe-accent);
+    border-color: var(--cafe-accent);
+    color: var(--cafe-bg);
+    font-weight: bold;
+}
+.btn-primary:hover {
+    background-color: #e6b98a;
+    border-color: #e6b98a;
+    color: var(--cafe-bg);
+}
+/* ================================================= */
+/* === ESTILOS PARA TABLA RESPONSIVA (CATEGORÍAS) === */
+/* ================================================= */
+
+.responsive-table {
+    width: 100%;
+}
+
+.category-row {
+    display: grid;
+    grid-template-columns: 50px 1fr 2fr 150px; /* ID, Nombre, Descripción, Acciones */
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--cafe-border);
+}
+
+.category-row.header {
+    background-color: var(--cafe-surface-light);
+    font-weight: bold;
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+}
+
+.category-row:last-child {
+    border-bottom: none;
+}
+
+.category-row:not(.header):hover {
+    background-color: var(--cafe-surface-light);
+}
+
+.category-cell {
+    padding: 0.5rem;
+}
+
+/* --- VISTA MÓVIL (PANTALLAS < 768px) --- */
+@media (max-width: 767.98px) {
+    /* Ocultamos la cabecera de la tabla */
+    .responsive-table .header {
+        display: none;
+    }
+
+    /* Convertimos cada fila en una tarjeta apilada */
+    .category-row {
+        display: block; /* Rompemos el grid */
+        background-color: var(--cafe-surface);
+        border: 1px solid var(--cafe-border);
+        border-radius: 0.5rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+    }
+
+    /* Cada celda ahora ocupa todo el ancho */
+    .category-cell {
+        display: flex;
+        justify-content: space-between; /* Alinea el label a la izquierda y el contenido a la derecha */
+        padding: 0.5rem 0;
+        border-bottom: 1px dashed var(--cafe-border);
+        text-align: right; /* Alinea el contenido a la derecha */
+    }
+    .category-cell:last-child {
+        border-bottom: none;
+        justify-content: flex-end; /* Alinea los botones al final */
+        gap: 0.5rem; /* Espacio entre botones */
+        padding-top: 1rem;
+    }
+
+    /* Usamos el pseudo-elemento ::before para mostrar las etiquetas (ID, Nombre, etc.) */
+    .category-cell::before {
+        content: attr(data-label); /* Toma el texto del atributo 'data-label' */
+        font-weight: bold;
+        text-align: left;
+        margin-right: 1rem;
+        color: var(--cafe-subtle-text);
+    }
+
+    /* Los botones en móvil ocupan más espacio */
+    .category-cell .btn {
+        padding: 0.375rem 0.75rem;
+    }
+}
+
+/* ================================================= */
+/* === ESTILOS PARA LAS TARJETAS DE PRODUCTO (NUEVO) === */
+/* ================================================= */
+
+.product-card {
+    background-color: var(--cafe-surface);
+    border: 1px solid var(--cafe-border);
+    transition: transform 0.2s ease-in-out;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- SOLUCIÓN PARA IMÁGENES DEL MISMO TAMAÑO --- */
+.product-card .card-img-top {
+    height: 180px; /* Altura fija para todas las imágenes */
+    object-fit: cover; /* Recorta la imagen para que encaje sin deformarse */
+    width: 100%;
+}
+
+.product-card .card-footer {
+    background-color: var(--cafe-surface-light);
+    border-top: 1px solid var(--cafe-border);
+}
+
+.product-card .price {
+    color: var(--cafe-accent);
+}
+
+/* --- MEJORAS RESPONSIVAS --- */
+/* En pantallas muy pequeñas (móviles), mostramos solo 1 columna */
+@media (max-width: 575.98px) {
+    #productos-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================= */
+/* --- ESTILOS PARA IMPRESIÓN DE REPORTES --- */
+/* ============================================= */
+
+@media print {
+    /* Ocultamos todo lo que no queremos en el PDF */
+    body > *:not(.printable-report) {
+        display: none !important;
+    }
+
+    /* Forzamos que el contenedor del reporte ocupe toda la página */
+    .printable-report {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    /* Estilos para el reporte impreso (blanco y negro profesional) */
+    .printable-report {
+        font-family: Arial, sans-serif;
+        color: #000;
+        background-color: #fff;
+    }
+
+    .printable-report .card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        page-break-inside: avoid; /* Evita que una tarjeta se corte entre páginas */
+    }
+
+    .printable-report .card-body {
+        padding: 15px;
+    }
+    
+    .printable-report h3, .printable-report h5 {
+        color: #000;
+    }
+
+    .printable-report .text-white-50 {
+        color: #555 !important;
+    }
+
+    .printable-report #report-chart {
+        max-width: 100%;
+        margin-top: 20px;
+    }
+    
+    .printable-report .table {
+        color: #000 !important;
+        background-color: #fff !important;
+    }
+    
+    .printable-report .table th,
+    .printable-report .table td {
+        border-color: #ccc !important;
+    }
+
+    .printable-report .table thead th {
+        background-color: #f2f2f2 !important;
+        color: #000 !important;
+    }
+
+    .printable-report .btn {
+        display: none; /* Ocultamos los botones de descarga en el PDF */
+    }
+}
+
+/* ============================================= */
+/* --- ESTILOS PARA EL PANEL DE CONFIGURACIONES -- */
+/* ============================================= */
+
+.setting-card {
+    background-color: var(--bs-dark-bg-subtle);
+    border: 1px solid var(--bs-border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.setting-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.setting-icon {
+    font-size: 3rem;
+    color: var(--bs-warning); /* Usamos el color de acento */
+}
+
+#btn-guardar-config:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+

@@ -1,0 +1,175 @@
+/* auth.css - Estilos para el nuevo modal de autenticación */
+
+.modal-content {
+    background-color: #f4f1ed; /* Un blanco hueso/crema muy suave */
+    border: none;
+    border-radius: 12px;
+    color: #333; /* Texto oscuro para contraste */
+}
+
+/* Encabezado personalizado */
+.modal-header-custom {
+    background-color: #6f4e37; /* Un tono café cálido */
+    padding: 2rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-logo {
+    max-width: 150px;
+    filter: brightness(0) invert(1); /* Pone el logo en blanco para que resalte */
+}
+
+.modal-header-custom .btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+/* Títulos y subtítulos */
+.auth-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #333;
+}
+
+.auth-subtitle {
+    color: #6c757d; /* Un gris sutil */
+}
+
+/* Estilo de los formularios */
+.form-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.form-control {
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+.form-control:focus {
+    border-color: #a37b52;
+    box-shadow: 0 0 0 0.25rem rgba(111, 78, 55, 0.25);
+}
+
+/* Estilo para el icono del ojo */
+.input-group .form-control {
+    border-right: 0;
+}
+.password-toggle-icon {
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-left: 0;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+}
+
+/* Botón principal */
+.btn-auth {
+    background-color: #5d4037;
+    color: white;
+    font-weight: bold;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-auth:hover {
+    background-color: #4e342e;
+    transform: scale(1.02);
+}
+
+/* Enlace para cambiar entre login/registro */
+.auth-switch-link a {
+    color: #6f4e37;
+    font-weight: bold;
+    text-decoration: none;
+}
+.auth-switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================= */
+/* --- ESTILOS PARA NOTIFICACIONES Y MODALES --- */
+/* ============================================= */
+
+/* --- Contenedor de Notificaciones (Toasts) --- */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000; /* Por encima de todo, incluso los modales */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* --- Estilo de la Notificación Individual --- */
+.toast-custom {
+    background-color: var(--cafe-surface);
+    color: var(--cafe-text);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 5px solid; /* Borde de color para indicar el tipo */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    transform: translateX(100%);
+    animation: slideIn 0.5s forwards, fadeOut 0.5s 4s forwards;
+}
+
+.toast-custom .toast-icon {
+    font-size: 1.5rem;
+}
+
+/* Tipos de Notificación */
+.toast-custom.success {
+    border-left-color: #28a745; /* Verde éxito */
+}
+.toast-custom.success .toast-icon {
+    color: #28a745;
+}
+
+.toast-custom.danger {
+    border-left-color: #dc3545; /* Rojo error */
+}
+.toast-custom.danger .toast-icon {
+    color: #dc3545;
+}
+
+/* Animaciones */
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+
+/* --- Estilo del Modal de Bienvenida --- */
+#welcomeModal .modal-content {
+    background-color: var(--cafe-surface);
+    border: 1px solid var(--cafe-border);
+    border-radius: 12px;
+}
+
+#welcomeModal .auth-title {
+    color: var(--cafe-accent);
+}

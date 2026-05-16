@@ -1,0 +1,171 @@
+
+/* Importamos fuentes de Google para un look más elegante */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap');
+
+/* Variables de color para nuestro tema oscuro */
+:root {
+    --cafe-bg: #181818;          /* Fondo principal, negro profundo */
+    --cafe-surface: #242424;    /* Color para tarjetas y superficies */
+    --cafe-text: #e0e0e0;        /* Color de texto principal */
+    --cafe-subtle-text: #a0a0a0; /* Texto secundario, más tenue */
+    --cafe-accent: #D4A276;      /* Acento dorado/bronce para botones y detalles */
+    --cafe-border: #3a3a3a;      /* Borde sutil */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--cafe-bg);
+    color: var(--cafe-text);
+}
+
+h1, h2, h3, .navbar-brand, .display-3 {
+    font-family: 'Playfair Display', serif; /* Fuente elegante para títulos */
+}
+
+/* --- BARRA DE NAVEGACIÓN --- */
+.navbar-main {
+    background-color: rgba(24, 24, 24, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cafe-border);
+    transition: background-color 0.3s ease;
+}
+
+.login-btn {
+    background-color: var(--cafe-accent);
+    color: var(--cafe-bg) !important;
+    font-weight: bold;
+    border: none;
+    transition: all 0.3s ease;
+}
+.login-btn:hover {
+    filter: brightness(1.15);
+    transform: scale(1.05);
+    color: #D4A276 !important;
+}
+
+/* --- SECCIÓN HERO --- */
+.hero-section {
+    height: 90vh;
+    min-height: 700px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://i.pinimg.com/736x/66/f8/23/66f82315746e4cb5371b512eed3fd7fe.jpg') center center/cover no-repeat;
+}
+
+/* --- ESTILOS PARA LA ANIMACIÓN DE TARJETAS GIRATORIAS --- */
+.flip-card {
+    background-color: transparent;
+    perspective: 1000px; /* Efecto 3D */
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Para Safari */
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+.flip-card-front {
+    background-color: var(--cafe-surface);
+    border: 1px solid var(--cafe-border);
+}
+
+.flip-card-back {
+    background-color: var(--cafe-accent);
+    color: var(--cafe-bg);
+    transform: rotateY(180deg);
+}
+
+.flip-card-back h4 { font-weight: bold; }
+.flip-card i { font-size: 3rem; margin-bottom: 1rem; color: var(--cafe-accent); }
+.flip-card-back i { color: var(--cafe-bg); }
+
+/* --- SECCIONES GENERALES --- */
+.section-title {
+    color: var(--cafe-accent);
+    margin-bottom: 1rem;
+}
+
+.bg-surface {
+    background-color: var(--cafe-surface);
+}
+
+/* --- TARJETAS DE PRODUCTOS DESTACADOS --- */
+.featured-card {
+    background-color: var(--cafe-surface);
+    border: 1px solid var(--cafe-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.featured-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* --- SECCIÓN DE CONTACTO Y FOOTER --- */
+.social-icons a {
+    color: var(--cafe-text);
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: var(--cafe-accent);
+}
+
+footer {
+    background-color: var(--cafe-surface);
+}
+
+.featured-card .card-img-top {
+    height: 250px; /* Le damos una altura fija y generosa */
+    width: 100%;
+    object-fit: cover; /* La magia para que la imagen se vea bien sin deformarse */
+}
+
+/* SOLUCIÓN 2: Aumenta la altura de las tarjetas giratorias para que el texto no se salga */
+.flip-card {
+    min-height: 320px; /* Aumentamos la altura mínima para dar espacio al texto de atrás */
+}
+
+/* Mejora adicional: Asegura que el contenido en la parte trasera esté bien alineado */
+.flip-card-back {
+    justify-content: center; /* Centramos verticalmente el contenido */
+    align-items: center; /* Centramos horizontalmente */
+    text-align: center; /* Centramos el texto */
+    padding: 2rem; /* Añadimos más espacio interior */
+}
+
+/* Pequeño ajuste para asegurar que las tarjetas de productos tengan la misma altura total */
+.featured-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.featured-card .card-body {
+    flex-grow: 1; /* El cuerpo de la tarjeta crecerá para rellenar el espacio */
+    display: flex;
+    flex-direction: column;
+}
+
+.featured-card .card-text {
+    flex-grow: 1; /* El texto de la descripción crecerá, empujando el botón (si hubiera) hacia abajo */
+}
